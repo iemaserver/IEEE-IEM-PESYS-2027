@@ -4,7 +4,7 @@ import Footer from "../components/Footer";
 const sponsors = [
   {
     title: "Technical Sponsor",
-    name: "IEEE PES Singapore Chapter",
+    name: "PES Singapore Chapter",
     description:
       "Technical sponsorship supporting the conference and its focus on integrated energy systems, microgrids and power engineering systems.",
     logo: "/logos/singapore_chapter_pes.png",
@@ -22,7 +22,7 @@ const sponsors = [
     title: "Financial Support",
     name: "Smart Society",
     description:
-      "Financial support contributing to the successful organization of IEEE IEM-PESYS 2027.",
+      "Financial support contributing to the successful organization of IEM-PESYS 2027.",
     logo: "/logos/smart-society-usa.jpg",
     size: "medium",
   },
@@ -64,7 +64,7 @@ export default function SponsorshipPage() {
             </h1>
 
             <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-white/75 sm:text-xl">
-              IEEE IEM-PESYS 2027 is supported by organizations contributing
+               IEM-PESYS 2027 is supported by organizations contributing
               to the technical, institutional and financial success of the
               conference.
             </p>
@@ -167,7 +167,7 @@ export default function SponsorshipPage() {
                 </p>
 
                 <h2 className="mt-4 text-3xl font-bold text-white sm:text-4xl">
-                  IEEE PES Singapore Chapter
+                  PES Singapore Chapter
                 </h2>
 
                 <p className="mt-5 max-w-2xl text-lg leading-8 text-white/65">
@@ -208,7 +208,7 @@ export default function SponsorshipPage() {
             <p className="mx-auto mt-5 max-w-3xl text-lg leading-8 text-slate-600">
               Institute of Engineering &amp; Management and University of
               Engineering &amp; Management, Kolkata serve as the organizing
-              institutions of IEEE IEM-PESYS 2027.
+              institutions of IEM-PESYS 2027.
             </p>
           </div>
 
@@ -278,7 +278,7 @@ export default function SponsorshipPage() {
 
         <div className="relative mx-auto max-w-4xl text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.3em] text-emerald-100">
-            IEEE IEM-PESYS 2027
+             IEM-PESYS 2027
           </p>
 
           <h2 className="mt-5 text-4xl font-bold text-white sm:text-5xl">

@@ -5,7 +5,7 @@ import { useState } from "react";
 const navItems = [
   { label: "Home", href: "/" },
   { label: "Advisory Committee", href: "/speakers" },
-  { label: "Topics", href: "/topics" },
+  { label: "Tracks & Call for Papers", href: "/topics" },
   { label: "Conference Committee", href: "/committee" },
   { label: "Registration", href: "/registration" },
   {
@@ -76,17 +76,7 @@ export default function Navbar() {
               aria-hidden="true"
               className="h-[108px] w-[142px] shrink-0"
             />
-            {/* IEEE PES */}
-            <Link
-              href="/"
-              className="group flex h-[108px] w-[142px] shrink-0 items-center justify-center"
-            >
-              <img
-                src="/logos/ieee_pes.webp"
-                alt="IEEE Power & Energy Society"
-                className="h-[104px] w-[142px] object-contain transition duration-300 group-hover:scale-[1.04]"
-              />
-            </Link>
+
             {/* IEEE PES Singapore Chapter */}
             <Link
               href="/"
@@ -105,13 +95,13 @@ export default function Navbar() {
             className="flex min-w-0 flex-1 flex-col items-center justify-center px-8 text-center"
           >
             <p className="text-[17px] font-black uppercase tracking-[0.20em] text-emerald-700 xl:text-[19px]">
-              1st IEEE INTERNATIONAL CONFERENCE ON
+              1st INTERNATIONAL CONFERENCE ON
             </p>
             <p className="mt-3 max-w-[820px] text-[19px] font-bold leading-tight tracking-[0.01em] text-slate-600 xl:text-[21px]">
               Integrated Energy, Microgrids &amp; Power Engineering Systems
             </p>
             <h1 className="mt-3 text-[34px] font-black tracking-tight text-slate-950 xl:text-[40px]">
-              IEEE IEM - PESYS 2027
+              IEM - PESYS 2027
             </h1>
           </Link>
           {/* RIGHT LOGOS */}
@@ -124,7 +114,7 @@ export default function Navbar() {
     className="group flex h-[108px] min-w-0 flex-1 items-center justify-center"
   >
     <img
-      src="/logos/Conference_logo_03.png"
+      src="/logos/pesys_logo_new.jpeg"
       alt="IEEE IEM-PESYS 2027 Conference"
       className="h-[104px] w-full max-w-[150px] object-contain transition duration-300 group-hover:scale-[1.03]"
     />
@@ -278,10 +268,10 @@ export default function Navbar() {
           <div aria-hidden="true" className="h-12 w-12 shrink-0" />
           <div className="min-w-0">
             <p className="truncate text-[9px] font-black uppercase tracking-[0.18em] text-emerald-700">
-              1st IEEE International Conference on
+              1st International Conference on
             </p>
             <p className="mt-1 text-base font-black tracking-tight text-slate-900">
-              IEEE IEM - PESYS 2027
+              IEM - PESYS 2027
             </p>
           </div>
         </Link>
@@ -359,13 +349,13 @@ export default function Navbar() {
           {/* MOBILE CONFERENCE BRANDING */}
           <div className="mt-4 text-center">
             <p className="text-[10px] font-black uppercase tracking-[0.16em] text-emerald-700">
-              1st IEEE International Conference on
+              1st International Conference on
             </p>
             <p className="mt-2 text-sm font-bold leading-6 text-slate-600">
               Integrated Energy, Microgrids &amp; Power Engineering Systems
             </p>
             <p className="mt-2 text-xl font-black text-slate-900">
-              IEEE IEM - PESYS 2027
+              IEM - PESYS 2027
             </p>
           </div>
           {/* MOBILE LINKS */}

@@ -416,7 +416,7 @@ export default function VenuePage() {
 
         <div className="relative mx-auto max-w-4xl text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.3em] text-emerald-100">
-            IEEE IEM - PESYS 2027
+            IEM - PESYS 2027
           </p>
 
           <h2 className="mt-5 text-4xl font-bold text-white sm:text-6xl">

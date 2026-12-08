@@ -16,7 +16,7 @@ const dates = [
   },
   {
     date: "21st - 23rd June, 2027",
-    title: "IEEE IEM-PESYS Conference",
+    title: "IEM-PESYS Conference",
     tag: "Conference",
     featured: true,
   },

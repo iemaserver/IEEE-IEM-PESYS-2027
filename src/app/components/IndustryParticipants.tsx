@@ -11,7 +11,7 @@ export default function IndustryParticipants() {
         </h2>
 
         <p className="mt-4 text-lg text-slate-500">
-          Industrial and corporate leaders joining IEEE IEM-PESYS
+          Industrial and corporate leaders joining IEM-PESYS
         </p>
 
         <div className="mx-auto mt-12 flex min-h-[200px] max-w-2xl items-center justify-center rounded-3xl border-2 border-dashed border-slate-200 bg-white px-8 shadow-sm hover-soft-card">

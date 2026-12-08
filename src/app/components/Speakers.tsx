@@ -27,7 +27,7 @@ export default function Speakers() {
 
           <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600">
             Distinguished speakers and experts from academia, research and
-            industry will be featured at IEEE IEM-PESYS.
+            industry will be featured at IEM-PESYS.
           </p>
         </div>
 

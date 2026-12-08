@@ -1,7 +1,7 @@
 const sponsors = [
   {
     label: "Technical Sponsor",
-    name: "IEEE PES Singapore Chapter",
+    name: "PES Singapore Chapter",
     logo: "/logos/singapore_chapter_pes.png",
   },
   {

@@ -391,7 +391,7 @@ export default function VisaPage() {
 
         <div className="relative mx-auto max-w-4xl text-center">
           <p className="text-xs font-black uppercase tracking-[0.25em] text-emerald-200">
-            IEEE IEM-PESYS
+            IEM-PESYS
           </p>
 
           <h2 className="mt-4 text-4xl font-black text-white sm:text-5xl">

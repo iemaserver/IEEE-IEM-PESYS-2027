@@ -74,7 +74,7 @@ export default function AttendeePage() {
 
             <p className="mt-6 max-w-3xl text-lg leading-8 text-emerald-50/90">
               Information for delegates planning their visit to Singapore for
-              IEEE IEM-PESYS 2027.
+              IEM-PESYS 2027.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
@@ -130,7 +130,7 @@ export default function AttendeePage() {
             </div>
 
             <h2 className="mt-5 text-3xl font-black tracking-tight text-slate-900 sm:text-5xl">
-              IEEE IEM-PESYS 2027 Venue
+              IEM-PESYS 2027 Venue
             </h2>
           </div>
 
@@ -293,7 +293,7 @@ export default function AttendeePage() {
             </h2>
 
             <p className="mt-4 max-w-3xl text-base leading-8 text-slate-600 sm:text-lg">
-              The official floorplan for IEEE IEM-PESYS 2027 will be published
+              The official floorplan for IEM-PESYS 2027 will be published
               here once the venue and programme layout are finalized.
             </p>
           </div>
@@ -443,7 +443,7 @@ export default function AttendeePage() {
 
         <div className="relative mx-auto max-w-4xl text-center">
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-emerald-200">
-            IEEE IEM-PESYS 2027
+             IEM-PESYS 2027
           </p>
 
           <h2 className="mt-4 text-4xl font-black text-white sm:text-5xl">

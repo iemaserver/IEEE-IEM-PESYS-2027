@@ -26,17 +26,17 @@ export default function Footer() {
             {/* Conference branding without IEEE logo */}
             <div>
               <h3 className="text-xs font-black uppercase tracking-[0.25em] text-emerald-400">
-                1st IEEE International Conference on
+                1st International Conference on
               </h3>
 
               <h3 className="mt-2 text-2xl font-black tracking-tight text-white">
-                IEEE IEM - PESYS 2027
+                IEM - PESYS 2027
               </h3>
             </div>
 
             {/* Conference Description */}
             <p className="mt-8 max-w-xl text-base leading-8 text-slate-400">
-              1st IEEE International Conference on Integrated Energy,
+              1st International Conference on Integrated Energy,
               Microgrids &amp; Power Engineering Systems.
             </p>
 
@@ -145,7 +145,7 @@ export default function Footer() {
               <div>
                 <p className="text-slate-500">Conference</p>
                 <p className="mt-1 font-semibold text-slate-300">
-                  IEEE IEM-PESYS 2027
+                  IEM-PESYS 2027
                 </p>
               </div>
 
@@ -217,7 +217,7 @@ export default function Footer() {
           <div className="flex flex-col gap-4 text-sm sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-slate-400">
-                © 2027 IEEE IEM-PESYS. All rights reserved.
+                © 2027 IEM-PESYS. All rights reserved.
               </p>
 
               <p className="mt-1 text-slate-600">

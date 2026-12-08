@@ -26,7 +26,7 @@ export default function RegistrationSection() {
           </h2>
 
           <p className="mx-auto mt-4 max-w-3xl text-lg leading-8 text-slate-500">
-            Registration details for IEEE IEM-PESYS will be announced soon.
+            Registration details for IEM-PESYS will be announced soon.
           </p>
         </div>
 

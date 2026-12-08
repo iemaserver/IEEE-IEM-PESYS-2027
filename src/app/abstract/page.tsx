@@ -67,11 +67,13 @@ export default function AbstractInformationPage() {
 
             <div className="mt-8 flex flex-wrap gap-3">
               <a
-                href="/abstract/submit"
-                className="rounded-xl bg-white px-6 py-3.5 font-black text-emerald-900 shadow-lg transition hover:bg-emerald-50"
-              >
-                Submit Abstract
-              </a>
+  href="https://cmt3.research.microsoft.com/IEMPESYS2027"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="inline-flex items-center justify-center rounded-xl bg-white px-6 py-4 font-semibold text-emerald-900 transition-all duration-300 hover:bg-emerald-50 hover:shadow-lg"
+>
+  Submit your paper
+</a>
 
               <a
                 href="#paper-guidelines"
@@ -112,7 +114,7 @@ export default function AbstractInformationPage() {
                 </div>
 
                 <p className="mt-6 text-base leading-8 text-slate-600 sm:text-lg">
-                  All papers must follow the IEEE PES conference paper
+                  All papers must follow the PES conference paper
                   preparation guidelines. Authors are strongly advised to review
                   the official instructions carefully before preparing their
                   manuscripts.
@@ -136,20 +138,20 @@ export default function AbstractInformationPage() {
                     </p>
 
                     <h2 className="mt-2 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
-                      IEEE Conference Templates
+                       Conference Templates
                     </h2>
                   </div>
                 </div>
 
                 <p className="mt-6 text-base leading-8 text-slate-600 sm:text-lg">
-                  Manuscripts should be prepared using the official IEEE
-                  conference templates. Authors are encouraged to use the
+                  Manuscripts should be prepared using the official conference
+                  templates. Authors are encouraged to use the
                   approved formatting resources before final submission.
                 </p>
 
                 <div className="mt-6">
                   <ExternalLink href="https://www.ieee.org/conferences/publishing/templates">
-                    IEEE Conference Templates
+                     Conference Templates
                   </ExternalLink>
                 </div>
               </article>
@@ -173,7 +175,7 @@ export default function AbstractInformationPage() {
                 <p className="mt-6 text-base leading-8 text-slate-600 sm:text-lg">
                   Authors are required to submit their manuscripts through the
                   designated conference submission system. Please ensure that
-                  your paper complies with the applicable IEEE PES guidelines
+                  your paper complies with the applicable PES guidelines
                   before submission.
                 </p>
 
@@ -183,8 +185,8 @@ export default function AbstractInformationPage() {
                   </p>
 
                   <div className="mt-3">
-                    <ExternalLink href="https://cmt3.research.microsoft.com/User/Login?ReturnUrl=%2F">
-                      Microsoft CMT – IEEE 2026 Submission
+                    <ExternalLink href="https://cmt3.research.microsoft.com/User/Login?ReturnUrl=%2FIEMPESYS2027">
+                      Microsoft CMT – IEM PESYS 2026 Submission
                     </ExternalLink>
                   </div>
                 </div>
@@ -207,7 +209,7 @@ export default function AbstractInformationPage() {
                 </div>
 
                 <p className="mt-6 text-base leading-8 text-slate-600 sm:text-lg">
-                  Submit your research abstract through the IEEE IEM-PESYS
+                  Submit your research abstract through the  IEM-PESYS
                   submission system. The official abstract template will be
                   made available once finalized.
                 </p>
@@ -330,7 +332,7 @@ export default function AbstractInformationPage() {
                     rel="noopener noreferrer"
                     className={QUICK_LINK_CLASS}
                   >
-                    IEEE PES Author Guidelines
+                     PES Author Guidelines
                   </a>
 
                   <a
@@ -339,13 +341,13 @@ export default function AbstractInformationPage() {
                     rel="noopener noreferrer"
                     className={QUICK_LINK_CLASS}
                   >
-                    IEEE Conference Templates
+                    Conference Templates
                   </a>
                 </div>
 
                 <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-5">
                   <p className="text-sm leading-6 text-slate-600">
-                    The conference submission portal, author guidance and IEEE
+                    The conference submission portal, author guidance and 
                     template resources can be accessed directly from the links
                     above.
                   </p>
@@ -387,7 +389,7 @@ export default function AbstractInformationPage() {
 
         <div className="relative mx-auto max-w-4xl text-center">
           <p className="text-xs font-black uppercase tracking-[0.25em] text-emerald-200">
-            IEEE IEM-PESYS
+            IEM-PESYS
           </p>
 
           <h2 className="mt-4 text-4xl font-black text-white sm:text-5xl">
@@ -395,7 +397,7 @@ export default function AbstractInformationPage() {
           </h2>
 
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-emerald-50/90">
-            Review the author resources and proceed to the IEEE IEM-PESYS
+            Review the author resources and proceed to the  IEM-PESYS
             abstract submission form.
           </p>
 

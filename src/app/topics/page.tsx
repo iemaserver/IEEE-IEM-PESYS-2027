@@ -124,12 +124,56 @@ export default function TopicsPage() {
             </div>
 
             <h1 className="mt-6 text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Topics &amp; Call for Papers
+              Tracks &amp; Call for Papers
             </h1>
 
             <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-emerald-50/90">
-              Explore the research areas of interest for IEEE IEM-PESYS.
+              Explore the research areas of interest for IEM-PESYS.
             </p>
+
+            {/* Submission and brochure actions */}
+            <div className="mt-10 flex flex-col items-center justify-center gap-5 sm:flex-row">
+
+<a
+  href="https://cmt3.research.microsoft.com/IEMPESYS2027"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="group inline-flex items-center justify-center gap-3
+    rounded-xl bg-white px-8 py-4
+    text-base font-bold text-emerald-800
+    shadow-lg shadow-black/10
+    transition-all duration-300 ease-out
+    hover:-translate-y-1 hover:shadow-xl
+    active:translate-y-0 active:scale-[0.98]"
+>
+  <span className="text-xl transition-transform duration-300 group-hover:rotate-12">
+    ↗
+  </span>
+  Submit Your Paper
+</a>
+
+
+              <a
+                href="https://drive.google.com/file/d/16-sCFkSDq3vynOfiQVr-vbsy16f1hX9Q/view?usp=sharing"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex w-full max-w-xs items-center justify-center gap-3 rounded-xl border border-emerald-300/60 bg-emerald-600 px-8 py-4 text-base font-bold text-white shadow-[0_6px_0_#064e3b,0_12px_24px_rgba(0,0,0,0.2)] transition-all duration-300 ease-out hover:-translate-y-1 hover:bg-emerald-500 hover:shadow-[0_10px_0_#064e3b,0_18px_30px_rgba(0,0,0,0.25)] active:translate-y-[3px] active:shadow-[0_2px_0_#064e3b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-200 motion-reduce:transform-none motion-reduce:transition-none sm:w-auto"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="h-5 w-5 transition-transform duration-300 group-hover:translate-y-0.5"
+                >
+                  <path d="M12 3v12m-5-5 5 5 5-5M5 17v3h14v-3" />
+                </svg>
+                Download Brochure
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -201,14 +245,14 @@ export default function TopicsPage() {
 
               <div className="mt-9 space-y-7 text-[1.12rem] leading-[2.05] text-slate-600 sm:text-[1.2rem]">
                 <p>
-                  The 1st International Conference on IEEE IEM PESYS 2026 will
+                  The 1st International Conference on IEM PESYS 2026 will
                   be held in Singapore. Its theme is{" "}
                   <strong className="font-black text-slate-900">
                     &quot;Converter-Rich, Climate-Ready, Data-Driven Grids:
                     Engineering Asia-Pacific&apos;s Net-Zero Transition.&quot;
                   </strong>
                 </p>
-                
+
 <p
   className="text-base leading-8 text-slate-600 sm:text-lg sm:leading-9"
   style={{
@@ -221,12 +265,12 @@ export default function TopicsPage() {
   advances in power and energy systems. It focuses on
   power-electronics-dominated grids, clean energy integration, flexible
   markets, climate resilience, and intelligent, secure grid operations. As
-  the first edition of the series, IEEE IEM PESYS aims to become a regular
+  the first edition of the series, IEM PESYS aims to become a regular
   forum where academia and industry work together on the challenges of the
   energy transition. The technical program will include keynote speeches,
   panel sessions, tutorials, and peer-reviewed paper and poster
   presentations, covering both research breakthroughs and field-ready
-  applications. With six technical tracks, IEEE IEM PESYS 2026 offers a
+  applications. With six technical tracks, IEM PESYS 2026 offers a
   platform for knowledge sharing, collaboration, and professional
   development.
 </p>
@@ -243,7 +287,7 @@ export default function TopicsPage() {
                   href="/abstract"
                   className="inline-flex rounded-xl bg-emerald-600 px-7 py-3.5 font-black text-white shadow-lg shadow-emerald-200/40 transition hover:bg-emerald-700"
                 >
-                  Submit Abstract
+                  Submit your paper
                 </a>
 
                 <p className="text-sm font-medium text-slate-500">
@@ -263,7 +307,7 @@ export default function TopicsPage() {
                     Conference
                   </p>
                   <p className="mt-2 text-xl font-black leading-tight text-slate-900 sm:text-2xl">
-                    IEEE IEM - PESYS 2026
+                    IEM - PESYS 2026
                   </p>
                 </div>
 

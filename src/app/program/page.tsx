@@ -70,7 +70,7 @@ export default function ProgramDetailsPage() {
               </h1>
 
               <p className="mt-4 max-w-4xl text-lg leading-8 text-slate-600">
-                IEEE IEM-PESYS 2027 conference programme and detailed schedule.
+               IEM-PESYS 2027 conference programme and detailed schedule.
               </p>
             </div>
 
@@ -121,7 +121,7 @@ export default function ProgramDetailsPage() {
           <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm">
             <div className="bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-700 px-6 py-6 text-center text-white sm:px-8">
               <p className="text-xs font-bold uppercase tracking-[0.25em] text-emerald-200">
-                IEEE IEM-PESYS 2027
+                 IEM-PESYS 2027
               </p>
               <h3 className="mt-2 text-2xl font-black sm:text-3xl">
                 Program Overview — TBA
@@ -338,7 +338,7 @@ export default function ProgramDetailsPage() {
                 <p className="mt-8 text-base leading-8 text-slate-600 sm:text-lg">
                   The social programme will be designed to encourage informal
                   interaction, networking and memorable experiences alongside
-                  the academic and technical programme of IEEE IEM-PESYS.
+                  the academic and technical programme of IEM-PESYS.
                 </p>
               </div>
             </div>

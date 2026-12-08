@@ -54,7 +54,7 @@ export default function TopicsSection() {
           <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-emerald-600" />
 
           <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600">
-            IEEE IEM-PESYS invites researchers, academicians, professionals
+            IEM-PESYS invites researchers, academicians, professionals
             and industry experts to contribute original research and emerging
             ideas across a broad range of energy and power engineering areas.
           </p>
@@ -89,7 +89,7 @@ export default function TopicsSection() {
           </p>
 
           <h3 className="mt-3 text-2xl font-black sm:text-3xl">
-            Share Your Research with the IEEE IEM-PESYS Community
+            Share Your Research with the IEM-PESYS Community
           </h3>
 
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-emerald-50">

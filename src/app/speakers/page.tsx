@@ -71,7 +71,7 @@ export default function SpeakersPage() {
           </h1>
 
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-green-100">
-            Dignitaries contributing to the 1st IEEE
+            Dignitaries contributing to the 1st
             International Conference on Integrated Energy,
             Microgrids &amp; Power Engineering Systems
           </p>
@@ -144,7 +144,7 @@ export default function SpeakersPage() {
 
           <p className="mt-4 text-base leading-7 text-slate-500 sm:text-lg">
             Industrial and corporate leaders joining
-            IEEE IEM-PESYS.
+            IEM-PESYS.
           </p>
 
           {/* Coming Soon Box */}

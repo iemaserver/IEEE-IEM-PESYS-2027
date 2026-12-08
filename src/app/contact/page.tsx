@@ -7,7 +7,7 @@ const NavbarComponent =
   (NavbarModule as any)?.Navbar ??
   NavbarModule;
 import Footer from "../components/Footer";
-import { supabase } from "../../lib/supabase/client";
+import emailjs from "@emailjs/browser";
 
 type SocialIcon =
   | "mail"
@@ -158,22 +158,37 @@ export default function ContactPage() {
     }
 
     try {
-      const { error } = await supabase
-        .from("contact_enquiries")
-        .insert({
-          full_name: fullName,
-          email,
-          institution: institution || null,
-          subject,
-          message,
-          status: "new",
-        });
+      // Use your existing EmailJS account; no Supabase dependency is required.
+      const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+      const templateId =
+        process.env.NEXT_PUBLIC_EMAILJS_CONTACT_TEMPLATE_ID ||
+        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+      const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
 
-      if (error) {
+      if (!serviceId || !templateId || !publicKey) {
         throw new Error(
-          error.message || "Unable to submit your enquiry."
+          "Contact form is not configured yet. Please contact ieeeiempesys@gmail.com directly."
         );
       }
+
+      // The EmailJS template should contain matching {{variable}} placeholders.
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          name: fullName,
+          full_name: fullName,
+          from_name: fullName,
+          email,
+          from_email: email,
+          reply_to: email,
+          institution: institution || "Not provided",
+          subject,
+          message,
+          to_email: "ieeeiempesys@gmail.com",
+        },
+        { publicKey }
+      );
 
       setSubmitted(true);
       form.reset();
@@ -234,7 +249,7 @@ export default function ContactPage() {
               <h1 className="mt-7 text-5xl font-bold leading-tight text-white sm:text-6xl lg:text-7xl">
                 Contact
                 <span className="block text-emerald-400">
-                  IEEE IEM-PESYS
+                   IEM-PESYS
                 </span>
               </h1>
 
@@ -251,7 +266,7 @@ export default function ContactPage() {
                   </p>
 
                   <p className="mt-1 font-semibold text-white">
-                    IEEE IEM-PESYS 2027
+                    IEM-PESYS 2027
                   </p>
                 </div>
 
@@ -471,7 +486,7 @@ export default function ContactPage() {
                   </p>
 
                   <p className="mt-2 font-semibold text-slate-900">
-                    IEEE PES Singapore Chapter
+                     PES Singapore Chapter
                   </p>
                 </div>
               </div>
@@ -624,8 +639,7 @@ export default function ContactPage() {
                   </button>
 
                   <p className="text-center text-xs leading-5 text-slate-400">
-                    Your enquiry will be securely stored for conference
-                    administration.
+                    Your enquiry will be emailed to the conference team.
                   </p>
                 </form>
               ) : (
@@ -639,8 +653,8 @@ export default function ContactPage() {
                   </h3>
 
                   <p className="mt-4 max-w-md leading-7 text-slate-600">
-                    Thank you for contacting IEEE IEM-PESYS. Your enquiry has
-                    been securely submitted to the conference system.
+                    Thank you for contacting  IEM-PESYS. Your enquiry has
+                    been sent to the conference team.
                   </p>
 
                   <button
@@ -677,7 +691,7 @@ export default function ContactPage() {
 
               <p className="mt-6 text-lg leading-8 text-white/65">
                 The conference venue details will be announced soon. For now,
-                explore Singapore as the official destination of IEEE
+                explore Singapore as the official destination of
                 IEM-PESYS 2027.
               </p>
 
@@ -719,7 +733,7 @@ export default function ContactPage() {
 
         <div className="relative mx-auto max-w-4xl text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.3em] text-emerald-100">
-            IEEE IEM-PESYS 2027
+            IEM-PESYS 2027
           </p>
 
           <h2 className="mt-5 text-4xl font-bold text-white sm:text-6xl">

@@ -30,7 +30,7 @@ const committeeSections: {
         role: "Advisory Chair",
         photo: "/committee/rajashree-paul.jpg",
       },
-      
+
     ],
   },
 
@@ -54,7 +54,7 @@ const committeeSections: {
     title: "General Co-Chair",
     members: [
       {
-        name: "Dr. Subhajit Kar",
+        name: "Prof. Dr. Subhajit Kar",
         role: "General Co-Chair",
         photo: "/committee/Dr-subhajit-kar.jpg",
       },
@@ -112,7 +112,7 @@ const committeeSections: {
         photo: "/committee/sayak-mondal.jpg",
       },
       {
-        name: "Prof. Debashis Jana",
+        name: "Prof. Dr. Debashis Jana",
         role: "Registration Chair",
         photo: "/committee/Prof-Debashis Jana.jpg",
       },
@@ -123,7 +123,7 @@ const committeeSections: {
     title: "Publicity Chair",
     members: [
       {
-        name: "Prof Dhivya Sampath Kumar",
+        name: "Prof. Dr. Dhivya Sampath Kumar",
         role: "Publicity Chair",
         photo: "/committee/dhivya-sampath-kumar.jpg",
       },
@@ -158,6 +158,7 @@ const committeeSections: {
         // Confirm the complete surname before final publication.
         name: "Prof. Dr. Muhammad Ramadan Saifuddin",
         role: "Publication Chair",
+        photo: "/committee/muhammad-ramadan-saifuddin.jpeg",
       },
       {
         name: "Dr. Jiaxin Dong",
@@ -178,6 +179,7 @@ const committeeSections: {
       {
         name: "Prof. Dr. Anurag Sharma",
         role: "Technical Chair",
+        photo: "/committee/anurag-sharma.jpeg",
       },
     ],
   },
@@ -191,9 +193,9 @@ const committeeSections: {
         photo: "/committee/abhik-biswas.jpg",
       },
       {
-        name: "Prof. Dr. Unmesha Ray",
+        name: "Prof. Dr. Deepro Sen",
         role: "Web Committee",
-        photo: "/committee/unmesha-ray_chaudhury.jpeg",
+        photo: "/committee/Prof-Deepro-Sen.jpeg",
       },
     ],
   },
@@ -293,7 +295,7 @@ export default function CommitteePage() {
 
         <div className="relative mx-auto max-w-5xl text-center animate-soft-fade-up">
           <p className="text-sm font-semibold uppercase tracking-[0.25em] text-green-200">
-            IEEE IEM-PESYS
+             IEM-PESYS
           </p>
 
           <h1 className="mt-5 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
@@ -301,7 +303,7 @@ export default function CommitteePage() {
           </h1>
 
           <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-green-100">
-            The organizing, technical and supporting committee of IEEE
+            The organizing, technical and supporting committee of
             IEM-PESYS.
           </p>
         </div>

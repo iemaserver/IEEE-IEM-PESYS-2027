@@ -22,7 +22,7 @@ export default function VenueSection() {
           {/* Left */}
           <div className="rounded-3xl bg-green-900 p-8 text-white shadow-sm hover-soft-card sm:p-10">
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-green-200">
-              IEEE IEM - PESYS 2027
+               IEM - PESYS 2027
             </p>
 
             <h3 className="mt-5 text-3xl font-bold">
@@ -30,7 +30,7 @@ export default function VenueSection() {
             </h3>
 
             <p className="mt-5 leading-7 text-green-100">
-              The 1st IEEE International Conference on Integrated Energy,
+              The 1st International Conference on Integrated Energy,
               Microgrids &amp; Power Engineering Systems will be held
               in Singapore.
             </p>

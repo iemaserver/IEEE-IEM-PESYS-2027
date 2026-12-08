@@ -164,7 +164,7 @@ export default function Hero() {
 
           {/* CONFERENCE LABEL */}
           <p className="text-sm font-black uppercase tracking-[0.18em] text-emerald-200 sm:text-base lg:text-lg">
-            1st IEEE International Conference on
+            1st International Conference on
           </p>
 
           {/* MAIN TITLE */}
@@ -173,7 +173,7 @@ export default function Hero() {
             Systems
             <span className="text-emerald-100">
               {" "}
-              (IEEE IEM - PESYS), 2027
+              (IEM - PESYS), 2027
             </span>
           </h1>
 
