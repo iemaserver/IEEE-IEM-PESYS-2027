@@ -125,7 +125,7 @@ const committeeSections: {
       {
         name: "Prof. Dr. Dhivya Sampath Kumar",
         role: "Publicity Chair",
-        photo: "/committee/dhivya-sampath-kumar.jpg",
+        photo: "/committee/Dhivya-Sampath-Kumar.jpg",
       },
       {
         name: "Prof. Dr. Sourav Das",
@@ -158,7 +158,7 @@ const committeeSections: {
         // Confirm the complete surname before final publication.
         name: "Prof. Dr. Muhammad Ramadan Saifuddin",
         role: "Publication Chair",
-        photo: "/committee/muhammad-ramadan-saifuddin.jpeg",
+        photo: "/committee/Muhammad-Ramadan-Saifuddin.jpeg",
       },
       {
         name: "Dr. Jiaxin Dong",
@@ -179,7 +179,7 @@ const committeeSections: {
       {
         name: "Prof. Dr. Anurag Sharma",
         role: "Technical Chair",
-        photo: "/committee/anurag-sharma.jpeg",
+        photo: "/committee/Anurag-Sharma.jpeg",
       },
     ],
   },
