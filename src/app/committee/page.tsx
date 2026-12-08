@@ -222,28 +222,44 @@ function getGridClass(memberCount: number) {
   }
 
   if (memberCount === 2) {
-    return "mx-auto grid w-full max-w-4xl grid-cols-1 gap-6 sm:grid-cols-2";
+    return "mx-auto grid w-full max-w-4xl grid-cols-1 gap-9 sm:grid-cols-2";
   }
 
   if (memberCount === 3) {
-    return "mx-auto grid w-full max-w-5xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3";
+    return "mx-auto grid w-full max-w-5xl grid-cols-1 gap-9 sm:grid-cols-2 lg:grid-cols-3";
   }
 
-  return "mx-auto grid w-full max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4";
+  return "mx-auto grid w-full max-w-6xl grid-cols-1 gap-9 sm:grid-cols-2 lg:grid-cols-4";
 }
 
 function MemberCard({ member }: { member: Member }) {
   const isTBA = member.name === "To Be Announced";
 
   return (
-    <div className="group rounded-3xl border border-slate-200 bg-white px-6 py-8 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
-      {/* Photo */}
-      <div className="mx-auto h-32 w-32 overflow-hidden rounded-full border-4 border-white bg-slate-100 shadow-md ring-1 ring-emerald-100">
+    <article
+      className="group relative isolate flex h-full min-h-[295px] flex-col items-center overflow-hidden rounded-[30px] border border-emerald-200 bg-gradient-to-br from-white via-emerald-50 to-teal-100 px-6 py-9 text-center shadow-[0_9px_0_#a7f3d0,0_22px_40px_rgba(6,95,70,0.16)] transform-gpu transition-all duration-500 ease-out hover:-translate-y-3 hover:rotate-[-0.4deg] hover:border-emerald-400 hover:shadow-[0_15px_0_#6ee7b7,0_32px_52px_rgba(6,95,70,0.23)] active:translate-y-1 active:rotate-0 active:shadow-[0_3px_0_#a7f3d0,0_9px_20px_rgba(6,95,70,0.15)] motion-reduce:transform-none motion-reduce:transition-none"
+    >
+      {/* Decorative glass highlight. Does not block clicks or selection. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/75 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-emerald-300/20 blur-3xl transition-colors duration-500 group-hover:bg-emerald-300/35"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-16 -left-14 h-40 w-40 rounded-full bg-teal-300/20 blur-3xl"
+      />
+
+      {/* Raised circular portrait */}
+      <div className="relative z-10 mx-auto h-32 w-32 shrink-0 overflow-hidden rounded-full border-[5px] border-white bg-slate-100 shadow-[0_6px_0_#a7f3d0,0_12px_20px_rgba(6,95,70,0.16)] ring-2 ring-emerald-200/80 transition-all duration-500 group-hover:-translate-y-1 group-hover:shadow-[0_9px_0_#6ee7b7,0_18px_26px_rgba(6,95,70,0.22)] motion-reduce:transform-none motion-reduce:transition-none">
         {member.photo && !isTBA ? (
           <img
             src={member.photo}
             alt={member.name}
-            className="h-full w-full bg-slate-100 object-contain p-1 transition-transform duration-300 group-hover:scale-105"
+            className="h-full w-full bg-slate-100 object-contain p-1 transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-emerald-50 to-green-100">
@@ -254,31 +270,29 @@ function MemberCard({ member }: { member: Member }) {
         )}
       </div>
 
-      {/* Member Details */}
-      <div className="mt-6">
+      {/* Member details */}
+      <div className="relative z-10 mt-7 flex flex-1 flex-col items-center">
         <h3
-          className={`text-lg font-bold ${
+          className={`text-lg font-bold leading-snug ${
             isTBA ? "text-slate-500" : "text-green-900"
           }`}
         >
           {member.name}
         </h3>
 
-        {/* Decorative Underline */}
         {!isTBA && (
-          <div className="mx-auto mt-3 h-1 w-12 rounded-full bg-gradient-to-r from-emerald-400 to-green-700" />
+          <div className="mx-auto mt-4 h-1 w-14 rounded-full bg-gradient-to-r from-emerald-400 to-green-700 shadow-[0_2px_8px_rgba(5,150,105,0.22)] transition-all duration-500 group-hover:w-20" />
         )}
 
-        {/* Role */}
         <p
           className={`mt-3 text-sm font-medium ${
-            isTBA ? "text-slate-400" : "text-slate-500"
+            isTBA ? "text-slate-400" : "text-slate-600"
           }`}
         >
           {member.role}
         </p>
       </div>
-    </div>
+    </article>
   );
 }
 
@@ -325,16 +339,16 @@ export default function CommitteePage() {
             <div className="mx-auto mt-5 h-1 w-14 rounded-full bg-emerald-600" />
           </div>
 
-          {/* Committee Sections */}
+          {/* All committee sections share the floating 3D emerald card style */}
           <div className="space-y-10">
             {committeeSections.map((section) => (
               <section
                 key={section.title}
-                className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm sm:p-9"
+                className="relative rounded-[32px] border border-emerald-100 bg-gradient-to-br from-white via-white to-emerald-50/50 px-7 pb-12 pt-8 shadow-[0_5px_0_#ecfdf5,0_15px_35px_rgba(15,118,110,0.07)] transition-all duration-500 hover:border-emerald-200 hover:shadow-[0_7px_0_#d1fae5,0_20px_40px_rgba(15,118,110,0.10)] sm:px-9 sm:pb-14 sm:pt-9 motion-reduce:transition-none"
               >
                 {/* Committee Title */}
                 <div className="mb-8 flex items-center gap-4">
-                  <div className="h-9 w-1 rounded-full bg-emerald-500" />
+                  <div className="h-9 w-1.5 rounded-full bg-gradient-to-b from-emerald-400 to-emerald-700 shadow-[0_3px_7px_rgba(5,150,105,0.22)]" />
 
                   <h3 className="text-2xl font-bold text-slate-900">
                     {section.title}

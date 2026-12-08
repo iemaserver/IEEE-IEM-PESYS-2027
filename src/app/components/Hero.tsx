@@ -168,14 +168,23 @@ export default function Hero() {
           </p>
 
           {/* MAIN TITLE */}
-          <h1 className="mx-auto mt-7 max-w-6xl text-4xl font-black leading-[1.08] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-[68px]">
-            Integrated Energy, Microgrids &amp; Power Engineering
-            Systems
-            <span className="text-emerald-100">
-              {" "}
-              (IEM - PESYS), 2027
-            </span>
-          </h1>
+          
+<h1 className="mx-auto max-w-7xl text-center text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-7xl">
+
+  <span className="block">
+    Integrated Energy, Microgrids &amp;
+  </span>
+
+  <span className="block">
+    Power Engineering Systems
+  </span>
+
+  <span className="mt-3 block whitespace-nowrap text-[clamp(1.5rem,4.5vw,4.5rem)] text-emerald-100">
+    (IEM - PESYS), 2027
+  </span>
+
+</h1>
+
 
           {/* DATE */}
           <div className="mt-9 flex justify-center">

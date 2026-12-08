@@ -242,25 +242,25 @@ export default function ContactPage() {
         <div className="relative mx-auto max-w-7xl px-6 py-28 lg:px-8">
           <div className="grid items-center gap-16 lg:grid-cols-[1.1fr_0.9fr]">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-5 py-2 text-sm font-semibold uppercase tracking-[0.24em] text-emerald-200 backdrop-blur-md">
+              <div className="contact-hero-entrance inline-flex items-center rounded-full border border-white/15 bg-white/10 px-5 py-2 text-sm font-semibold uppercase tracking-[0.24em] text-emerald-200 backdrop-blur-md">
                 Get In Touch
               </div>
 
-              <h1 className="mt-7 text-5xl font-bold leading-tight text-white sm:text-6xl lg:text-7xl">
+              <h1 className="contact-hero-entrance contact-hero-delay-1 mt-7 text-5xl font-bold leading-tight text-white sm:text-6xl lg:text-7xl">
                 Contact
                 <span className="block text-emerald-400">
-                   IEM-PESYS
+                  IEM-PESYS Conference
                 </span>
               </h1>
 
-              <p className="mt-7 max-w-2xl text-lg leading-8 text-white/70 sm:text-xl">
+              <p className="contact-hero-entrance contact-hero-delay-2 mt-7 max-w-2xl text-lg leading-8 text-white/70 sm:text-xl">
                 Connect with the conference team for information about
                 participation, submissions, registration, sponsorship and
                 conference-related enquiries.
               </p>
 
-              <div className="mt-8 flex flex-wrap gap-4">
-                <div className="rounded-2xl border border-white/10 bg-white/10 px-5 py-4 backdrop-blur-md">
+              <div className="contact-hero-entrance contact-hero-delay-3 mt-8 flex flex-wrap gap-4">
+                <div className="contact-hero-detail-card rounded-2xl border border-white/10 bg-white/10 px-5 py-4 backdrop-blur-md">
                   <p className="text-xs uppercase tracking-[0.2em] text-white/50">
                     Conference
                   </p>
@@ -270,7 +270,7 @@ export default function ContactPage() {
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-white/10 bg-white/10 px-5 py-4 backdrop-blur-md">
+                <div className="contact-hero-detail-card rounded-2xl border border-white/10 bg-white/10 px-5 py-4 backdrop-blur-md">
                   <p className="text-xs uppercase tracking-[0.2em] text-white/50">
                     Date
                   </p>
@@ -280,7 +280,7 @@ export default function ContactPage() {
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-white/10 bg-white/10 px-5 py-4 backdrop-blur-md">
+                <div className="contact-hero-detail-card rounded-2xl border border-white/10 bg-white/10 px-5 py-4 backdrop-blur-md">
                   <p className="text-xs uppercase tracking-[0.2em] text-white/50">
                     Venue
                   </p>
@@ -293,7 +293,9 @@ export default function ContactPage() {
             </div>
 
             <div className="relative hidden lg:block">
-              <div className="relative overflow-hidden rounded-[2.5rem] border border-white/10 bg-white/10 p-3 shadow-2xl backdrop-blur-md">
+              {/* Soft glow stays fixed while the Singapore image frame gently floats. */}
+              <div aria-hidden="true" className="pointer-events-none absolute -inset-6 rounded-[3rem] bg-emerald-400/10 blur-3xl" />
+              <div className="contact-sg-photo-float relative overflow-hidden rounded-[2.5rem] border border-emerald-200/20 bg-white/10 p-3 shadow-[0_30px_75px_rgba(0,0,0,0.4)] backdrop-blur-md">
                 <div className="relative overflow-hidden rounded-[2rem]">
                   <img
                     src="/places/singapore-skyline-2.jpeg"
@@ -325,83 +327,93 @@ export default function ContactPage() {
       </section>
 
       {/* ========================================================= */}
-      {/* CONTACT INFORMATION                                       */}
+      {/* CONTACT INFORMATION — PREMIUM FLOATING EMERALD CARDS      */}
       {/* ========================================================= */}
 
-      <section className="bg-slate-50 px-6 py-20">
-        <div className="mx-auto max-w-7xl">
-          <div className="grid gap-6 md:grid-cols-3">
-            <div className="group rounded-3xl border border-slate-200 bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
-                <SocialIconSvg type="mail" />
+      <section className="relative isolate overflow-hidden bg-gradient-to-b from-slate-50 via-[#eff9f4] to-slate-50 px-6 py-20 sm:py-24">
+        {/* Soft, restrained lighting behind the cards */}
+        <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-12 h-80 w-80 rounded-full bg-emerald-200/35 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-32 bottom-0 h-80 w-80 rounded-full bg-teal-100/70 blur-3xl" />
+
+        <div className="relative mx-auto max-w-7xl">
+          <div className="grid items-stretch gap-7 md:grid-cols-3 lg:gap-8">
+            {/* EMAIL CARD */}
+            <article className="group relative flex h-full min-w-0 flex-col overflow-hidden rounded-[28px] border border-emerald-100 bg-gradient-to-br from-white via-emerald-50/60 to-teal-50 shadow-[0_7px_0_#a7f3d0,0_20px_36px_rgba(15,23,42,0.10)] transition-all duration-500 ease-out hover:-translate-y-2 hover:border-emerald-300 hover:shadow-[0_13px_0_#6ee7b7,0_32px_48px_rgba(6,95,70,0.17)] motion-reduce:transform-none motion-reduce:transition-none">
+              <div className="relative flex h-40 shrink-0 items-center justify-center overflow-hidden border-b border-emerald-100 bg-[radial-gradient(circle_at_30%_25%,#ffffff,transparent_55%),linear-gradient(135deg,#e7f8f0,#d1fae5,#f0fdfa)]">
+                <div aria-hidden="true" className="absolute -left-8 -top-14 h-40 w-40 rounded-full border border-white/70" />
+                <div aria-hidden="true" className="absolute -right-6 -bottom-16 h-44 w-44 rounded-full border border-emerald-400/20" />
+                <div className="relative flex h-[86px] w-[86px] items-center justify-center rounded-[26px] border border-white/90 bg-white/90 text-emerald-700 shadow-[0_10px_28px_rgba(5,150,105,0.15),inset_0_1px_0_#fff] ring-1 ring-emerald-200/70 transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-[-4deg] motion-reduce:transform-none">
+                  <SocialIconSvg type="mail" />
+                </div>
               </div>
-
-              <p className="mt-6 text-sm font-semibold uppercase tracking-[0.18em] text-emerald-600">
-                Email
-              </p>
-
-              <h3 className="mt-2 text-2xl font-bold text-slate-900">
-                ieeeiempesys@gmail.com
-              </h3>
-
-              <p className="mt-3 leading-7 text-slate-600">
-                Official email for all communication
-              </p>
-            </div>
-
-            <div className="group rounded-3xl border border-slate-200 bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  className="h-7 w-7"
-                >
-                  <path d="M6.5 3.5h3l1.3 4-2 1.5a13.5 13.5 0 0 0 6.2 6.2l1.5-2 4 1.3v3c0 .83-.67 1.5-1.5 1.5C11.8 19 5 12.2 5 4.5 5 3.95 5.45 3.5 6.5 3.5Z" />
-                </svg>
+              <div className="relative flex flex-1 flex-col px-7 pb-8 pt-7 lg:px-8">
+                <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-emerald-700">Email</p>
+                <h3 className="mt-3 break-words text-xl font-bold leading-snug text-slate-900 sm:text-2xl md:text-xl xl:text-2xl">
+                  <a href="mailto:ieeeiempesys@gmail.com" className="rounded-sm decoration-emerald-400 underline-offset-4 transition-colors hover:text-emerald-700 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-500">
+                    ieeeiempesys@gmail.com
+                  </a>
+                </h3>
+                <p className="mt-4 text-base leading-7 text-slate-600">
+                  Official email for all communication
+                </p>
+                <div aria-hidden="true" className="mt-auto pt-7">
+                  <div className="h-1 w-14 rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-500 group-hover:w-24" />
+                </div>
               </div>
+            </article>
 
-              <p className="mt-6 text-sm font-semibold uppercase tracking-[0.18em] text-emerald-600">
-                Phone
-              </p>
-
-              <h3 className="mt-2 text-2xl font-bold text-slate-900">
-                Coming Soon
-              </h3>
-
-              <p className="mt-3 leading-7 text-slate-600">
-                Official conference contact numbers will be published here.
-              </p>
-            </div>
-
-            <div className="group rounded-3xl border border-slate-200 bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  className="h-7 w-7"
-                >
-                  <path d="M20 10.2c0 5.1-8 10.3-8 10.3S4 15.3 4 10.2a8 8 0 1 1 16 0Z" />
-                  <circle cx="12" cy="10" r="2.6" />
-                </svg>
+            {/* PHONE CARD */}
+            <article className="group relative flex h-full min-w-0 flex-col overflow-hidden rounded-[28px] border border-emerald-100 bg-gradient-to-br from-white via-emerald-50/60 to-teal-50 shadow-[0_7px_0_#a7f3d0,0_20px_36px_rgba(15,23,42,0.10)] transition-all duration-500 ease-out hover:-translate-y-2 hover:border-emerald-300 hover:shadow-[0_13px_0_#6ee7b7,0_32px_48px_rgba(6,95,70,0.17)] motion-reduce:transform-none motion-reduce:transition-none">
+              <div className="relative flex h-40 shrink-0 items-center justify-center overflow-hidden border-b border-emerald-100 bg-[radial-gradient(circle_at_70%_20%,#ffffff,transparent_58%),linear-gradient(135deg,#f1faf5,#d8f5e8,#e0f7f3)]">
+                <div aria-hidden="true" className="absolute -right-8 -top-14 h-40 w-40 rounded-full border border-white/80" />
+                <div aria-hidden="true" className="absolute -left-8 -bottom-16 h-44 w-44 rounded-full border border-emerald-400/20" />
+                <div className="relative flex h-[86px] w-[86px] items-center justify-center rounded-[26px] border border-white/90 bg-white/90 text-emerald-700 shadow-[0_10px_28px_rgba(5,150,105,0.15),inset_0_1px_0_#fff] ring-1 ring-emerald-200/70 transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-[4deg] motion-reduce:transform-none">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-7 w-7" aria-hidden="true">
+                    <path d="M6.5 3.5h3l1.3 4-2 1.5a13.5 13.5 0 0 0 6.2 6.2l1.5-2 4 1.3v3c0 .83-.67 1.5-1.5 1.5C11.8 19 5 12.2 5 4.5 5 3.95 5.45 3.5 6.5 3.5Z" />
+                  </svg>
+                </div>
               </div>
+              <div className="relative flex flex-1 flex-col px-7 pb-8 pt-7 lg:px-8">
+                <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-emerald-700">Phone</p>
+                <h3 className="mt-3 text-xl font-bold leading-snug text-slate-900 sm:text-2xl md:text-xl xl:text-2xl">Coming Soon</h3>
+                <p className="mt-4 text-base leading-7 text-slate-600">
+                  Official conference contact numbers will be published here.
+                </p>
+                <div aria-hidden="true" className="mt-auto pt-7">
+                  <div className="h-1 w-14 rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-500 group-hover:w-24" />
+                </div>
+              </div>
+            </article>
 
-              <p className="mt-6 text-sm font-semibold uppercase tracking-[0.18em] text-emerald-600">
-                Location
-              </p>
-
-              <h3 className="mt-2 text-2xl font-bold text-slate-900">
-                Singapore
-              </h3>
-
-              <p className="mt-3 leading-7 text-slate-600">
-                The conference will be held in Singapore. Detailed venue
-                information will be announced soon.
-              </p>
-            </div>
+            {/* LOCATION CARD — reuse the Singapore photo already used in the hero */}
+            <article className="group relative flex h-full min-w-0 flex-col overflow-hidden rounded-[28px] border border-emerald-100 bg-gradient-to-br from-white via-emerald-50/60 to-teal-50 shadow-[0_7px_0_#a7f3d0,0_20px_36px_rgba(15,23,42,0.10)] transition-all duration-500 ease-out hover:-translate-y-2 hover:border-emerald-300 hover:shadow-[0_13px_0_#6ee7b7,0_32px_48px_rgba(6,95,70,0.17)] motion-reduce:transform-none motion-reduce:transition-none">
+              <div className="relative h-40 shrink-0 overflow-hidden border-b border-emerald-100 bg-slate-200">
+                <img
+                  src="/places/singapore-skyline-2.jpeg"
+                  alt="Singapore skyline"
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.07] motion-reduce:transform-none"
+                />
+                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-emerald-950/45 via-transparent to-white/5" />
+                <div className="absolute bottom-3 left-4 flex h-11 w-11 items-center justify-center rounded-xl border border-white/70 bg-white/90 text-emerald-700 shadow-lg backdrop-blur-sm">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6" aria-hidden="true">
+                    <path d="M20 10.2c0 5.1-8 10.3-8 10.3S4 15.3 4 10.2a8 8 0 1 1 16 0Z" />
+                    <circle cx="12" cy="10" r="2.6" />
+                  </svg>
+                </div>
+              </div>
+              <div className="relative flex flex-1 flex-col px-7 pb-8 pt-7 lg:px-8">
+                <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-emerald-700">Location</p>
+                <h3 className="mt-3 text-xl font-bold leading-snug text-slate-900 sm:text-2xl md:text-xl xl:text-2xl">Singapore</h3>
+                <p className="mt-4 text-base leading-7 text-slate-600">
+                  The conference will be held in Singapore. Detailed venue
+                  information will be announced soon.
+                </p>
+                <div aria-hidden="true" className="mt-auto pt-7">
+                  <div className="h-1 w-14 rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-500 group-hover:w-24" />
+                </div>
+              </div>
+            </article>
           </div>
         </div>
       </section>
@@ -750,6 +762,56 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+
+
+      {/* Motion belongs only to the Contact hero; the form and other sections are unchanged. */}
+      <style jsx global>{`
+        @keyframes contact-hero-rise-in {
+          from { opacity: 0; transform: translateY(18px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes contact-hero-photo-hover {
+          0%, 100% { transform: translate3d(0, 0, 0); }
+          50% { transform: translate3d(0, -13px, 0); }
+        }
+        @keyframes contact-hero-card-hover {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-4px); }
+        }
+        .contact-hero-entrance {
+          animation: contact-hero-rise-in 750ms cubic-bezier(.2,.8,.2,1) both;
+        }
+        .contact-hero-delay-1 { animation-delay: 120ms; }
+        .contact-hero-delay-2 { animation-delay: 230ms; }
+        .contact-hero-delay-3 { animation-delay: 340ms; }
+        .contact-sg-photo-float {
+          animation: contact-hero-photo-hover 6s ease-in-out infinite;
+          will-change: transform;
+        }
+        .contact-sg-photo-float:hover { animation-play-state: paused; }
+        .contact-hero-detail-card {
+          animation: contact-hero-card-hover 5s ease-in-out infinite;
+          transition: border-color 300ms ease, background-color 300ms ease,
+            box-shadow 300ms ease;
+        }
+        .contact-hero-detail-card:nth-child(2) { animation-delay: -1.6s; }
+        .contact-hero-detail-card:nth-child(3) { animation-delay: -3.2s; }
+        .contact-hero-detail-card:hover {
+          animation-play-state: paused;
+          background-color: rgba(255,255,255,.15);
+          border-color: rgba(110,231,183,.4);
+          box-shadow: 0 14px 30px rgba(0,0,0,.2);
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .contact-hero-entrance,
+          .contact-sg-photo-float,
+          .contact-hero-detail-card {
+            animation: none !important;
+            transition: none !important;
+            transform: none !important;
+          }
+        }
+      `}</style>
 
       <Footer />
     </main>

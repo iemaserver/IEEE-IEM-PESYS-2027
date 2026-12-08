@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 const navItems = [
   { label: "Home", href: "/" },
   { label: "Advisory Committee", href: "/speakers" },
@@ -38,6 +38,32 @@ export default function Navbar() {
   const [attendeeOpen, setAttendeeOpen] = useState(false);
   const [mobileProgramOpen, setMobileProgramOpen] = useState(false);
   const [mobileAttendeeOpen, setMobileAttendeeOpen] = useState(false);
+  const desktopNavRef = useRef<HTMLElement | null>(null);
+
+  // Close the desktop dropdowns when clicking outside or pressing Escape.
+  useEffect(() => {
+    const handlePointerDown = (event: PointerEvent) => {
+      if (
+        desktopNavRef.current &&
+        !desktopNavRef.current.contains(event.target as Node)
+      ) {
+        setProgramOpen(false);
+        setAttendeeOpen(false);
+      }
+    };
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setProgramOpen(false);
+        setAttendeeOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
   const isActive = (href: string) => {
     if (href === "/") {
       return pathname === "/";
@@ -63,11 +89,35 @@ export default function Navbar() {
     setMobileAttendeeOpen(false);
   };
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white shadow-sm">
+    <header className="pesys-navbar-root sticky top-0 z-50 w-full border-b border-emerald-900/15 bg-[#f5f8f6] shadow-[0_2px_14px_rgba(15,23,42,0.07)]">
+      {/* Pearl Mist background: subtle soft sage light, no changes to branding */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[158px] overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_110%_at_50%_35%,rgba(255,255,255,0.82),transparent_80%)]" />
+        <svg className="absolute -left-16 -top-10 h-[170px] w-[min(45vw,650px)] opacity-[0.33]" viewBox="0 0 650 170" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+          {Array.from({ length: 18 }, (_, i) => (
+            <path
+              key={i}
+              d={`M-20 ${64 + i * 3.5} C105 ${148 + i * 2.2}, 220 ${-24 + i * 2.2}, 390 ${32 + i * 2.3} S550 ${66 + i * 2}, 690 ${-12 + i * 2}`}
+              stroke="#6da68d"
+              strokeWidth="0.6"
+            />
+          ))}
+        </svg>
+        <svg className="absolute -right-12 -top-10 h-[178px] w-[min(45vw,650px)] -scale-x-100 opacity-[0.30]" viewBox="0 0 650 170" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+          {Array.from({ length: 18 }, (_, i) => (
+            <path
+              key={i}
+              d={`M-20 ${64 + i * 3.5} C105 ${148 + i * 2.2}, 220 ${-24 + i * 2.2}, 390 ${32 + i * 2.3} S550 ${66 + i * 2}, 690 ${-12 + i * 2}`}
+              stroke="#6da68d"
+              strokeWidth="0.6"
+            />
+          ))}
+        </svg>
+      </div>
       {/* =========================================================
           DESKTOP BRANDING
           \========================================================= */}
-      <div className="hidden lg:block">
+      <div className="relative z-10 hidden lg:block">
         <div className="mx-auto flex min-h-[158px] max-w-[1880px] items-center px-6 xl:px-10">
           {/* LEFT LOGOS */}
           <div className="flex w-[32%] shrink-0 items-center justify-start gap-5">
@@ -148,18 +198,19 @@ export default function Navbar() {
         {/* =======================================================
             DESKTOP NAVIGATION
             \======================================================= */}
-        <nav className="border-t border-slate-200 bg-white">
-          <div className="mx-auto flex h-[58px] max-w-[1880px] items-center justify-center px-6 xl:px-10">
-            <div className="flex items-center gap-1.5 xl:gap-2">
+        <nav ref={desktopNavRef} className="pesys-nav-3d relative z-20 border-t border-emerald-900/10 bg-[#edf3f0]/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.75),0_3px_12px_rgba(15,23,42,0.035)] backdrop-blur-xl">
+          <div className="mx-auto flex min-h-[64px] max-w-[1880px] items-center justify-center px-3 py-1 xl:px-7">
+            <div className="flex w-full min-w-0 flex-nowrap items-center justify-between gap-0.5 xl:gap-1.5">
               {/* NORMAL NAVIGATION */}
               {navItems.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`group relative rounded-xl px-4 py-2.5 text-sm font-bold transition-all duration-300 xl:px-5 ${
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                  className={`pesys-3d-link group relative flex min-w-0 shrink items-center justify-center rounded-xl px-1.5 py-2.5 text-center text-[clamp(10px,0.83vw,14px)] font-bold leading-tight xl:px-3 ${
                     isActive(item.href)
-                      ? "bg-emerald-50 text-emerald-700"
-                      : "text-slate-700 hover:-translate-y-[1px] hover:bg-slate-50 hover:text-emerald-700"
+                      ? "pesys-active-link bg-emerald-50 text-emerald-700"
+                      : "text-slate-700 hover:bg-slate-50 hover:text-emerald-700"
                   }`}
                 >
                   {item.label}
@@ -175,17 +226,19 @@ export default function Navbar() {
               {/* =================================================
                   PROGRAM DROPDOWN
                   \================================================= */}
-              <div className="relative">
+              <div className="relative min-w-0 shrink pesys-dropdown-anchor">
                 <button
                   type="button"
                   onClick={() => {
                     setProgramOpen((current) => !current);
                     setAttendeeOpen(false);
                   }}
-                  className={`relative flex items-center gap-1 rounded-xl px-4 py-2.5 text-sm font-bold transition-all duration-300 xl:px-5 ${
-                    programIsActive
-                      ? "bg-emerald-50 text-emerald-700"
-                      : "text-slate-700 hover:-translate-y-[1px] hover:bg-slate-50 hover:text-emerald-700"
+                  aria-expanded={programOpen}
+                  aria-controls="pesys-program-dropdown"
+                  className={`pesys-3d-link relative flex min-w-0 items-center justify-center gap-1 rounded-xl px-1.5 py-2.5 text-center text-[clamp(10px,0.83vw,14px)] font-bold leading-tight xl:px-3 ${
+                    (programIsActive || programOpen)
+                      ? "pesys-active-link bg-emerald-50 text-emerald-700"
+                      : "text-slate-700 hover:bg-slate-50 hover:text-emerald-700"
                   }`}
                 >
                   Program
@@ -198,13 +251,16 @@ export default function Navbar() {
                   </span>
                 </button>
                 {programOpen && (
-                  <div className="absolute left-1/2 top-full z-[70] mt-2 w-[330px] -translate-x-1/2 overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-2xl animate-soft-fade-in">
+                  <div
+                    id="pesys-program-dropdown"
+                    className="pesys-nav-dropdown absolute left-1/2 top-full z-[70] mt-2 w-[330px] max-w-[90vw] overflow-hidden rounded-2xl border border-emerald-100 bg-white p-2"
+                  >
                     {programItems.map(([label, href]) => (
                       <Link
                         key={href}
                         href={href}
                         onClick={closeDesktopMenus}
-                        className="block rounded-xl px-4 py-3 text-sm font-semibold leading-5 text-slate-700 transition-all duration-200 hover:translate-x-1 hover:bg-emerald-50 hover:text-emerald-700"
+                        className="pesys-nav-subitem block rounded-xl px-4 py-3 text-sm font-semibold leading-5 text-slate-700 hover:text-emerald-700"
                       >
                         {label}
                       </Link>
@@ -215,17 +271,19 @@ export default function Navbar() {
               {/* =================================================
                   ATTENDEE INFORMATION DROPDOWN
                   \================================================= */}
-              <div className="relative">
+              <div className="relative min-w-0 shrink pesys-dropdown-anchor">
                 <button
                   type="button"
                   onClick={() => {
                     setAttendeeOpen((current) => !current);
                     setProgramOpen(false);
                   }}
-                  className={`relative flex items-center gap-1 rounded-xl px-4 py-2.5 text-sm font-bold transition-all duration-300 xl:px-5 ${
-                    attendeeIsActive
-                      ? "bg-emerald-50 text-emerald-700"
-                      : "text-slate-700 hover:-translate-y-[1px] hover:bg-slate-50 hover:text-emerald-700"
+                  aria-expanded={attendeeOpen}
+                  aria-controls="pesys-attendee-dropdown"
+                  className={`pesys-3d-link relative flex min-w-0 items-center justify-center gap-1 rounded-xl px-1.5 py-2.5 text-center text-[clamp(10px,0.83vw,14px)] font-bold leading-tight xl:px-3 ${
+                    (attendeeIsActive || attendeeOpen)
+                      ? "pesys-active-link bg-emerald-50 text-emerald-700"
+                      : "text-slate-700 hover:bg-slate-50 hover:text-emerald-700"
                   }`}
                 >
                   Attendee Information
@@ -238,13 +296,16 @@ export default function Navbar() {
                   </span>
                 </button>
                 {attendeeOpen && (
-                  <div className="absolute left-1/2 top-full z-[70] mt-2 w-[280px] -translate-x-1/2 overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-2xl animate-soft-fade-in">
+                  <div
+                    id="pesys-attendee-dropdown"
+                    className="pesys-nav-dropdown absolute left-1/2 top-full z-[70] mt-2 w-[280px] max-w-[90vw] overflow-hidden rounded-2xl border border-emerald-100 bg-white p-2"
+                  >
                     {attendeeItems.map(([label, href]) => (
                       <Link
                         key={href}
                         href={href}
                         onClick={closeDesktopMenus}
-                        className="block rounded-xl px-4 py-3 text-sm font-semibold leading-5 text-slate-700 transition-all duration-200 hover:translate-x-1 hover:bg-emerald-50 hover:text-emerald-700"
+                        className="pesys-nav-subitem block rounded-xl px-4 py-3 text-sm font-semibold leading-5 text-slate-700 hover:text-emerald-700"
                       >
                         {label}
                       </Link>
@@ -259,7 +320,7 @@ export default function Navbar() {
       {/* =======================================================
           MOBILE / TABLET HEADER
           \======================================================= */}
-      <nav className="flex min-h-[82px] items-center px-4 sm:px-6 lg:hidden">
+      <nav className="relative z-10 flex min-h-[82px] items-center px-4 sm:px-6 lg:hidden">
         <Link
           href="/"
           className="flex min-w-0 items-center gap-3"
@@ -287,7 +348,7 @@ export default function Navbar() {
           onClick={() =>
             setMenuOpen((current) => !current)
           }
-          className="ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:border-emerald-200 hover:text-emerald-700"
+          className="pesys-mobile-toggle ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-sm hover:border-emerald-200 hover:text-emerald-700"
         >
           <span className="relative block h-5 w-5">
             <span
@@ -318,9 +379,9 @@ export default function Navbar() {
           MOBILE MENU
           \======================================================= */}
       <div
-        className={`overflow-hidden border-t border-slate-200 bg-white transition-all duration-300 lg:hidden ${
+        className={`pesys-mobile-nav relative z-10 overflow-hidden border-t border-emerald-900/10 bg-[#f5f8f6]/95 backdrop-blur-xl transition-all duration-300 lg:hidden ${
           menuOpen
-            ? "max-h-[1500px] opacity-100"
+            ? "max-h-[2200px] opacity-100"
             : "max-h-0 opacity-0"
         }`}
       >
@@ -365,7 +426,8 @@ export default function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={closeMobileMenu}
-                className={`rounded-xl px-4 py-3.5 text-sm font-bold transition ${
+                aria-current={isActive(item.href) ? "page" : undefined}
+                className={`pesys-mobile-link rounded-xl px-4 py-3.5 text-sm font-bold ${
                   isActive(item.href)
                     ? "bg-emerald-50 text-emerald-700"
                     : "text-slate-700 hover:bg-slate-50 hover:text-emerald-700"
@@ -377,12 +439,14 @@ export default function Navbar() {
             {/* MOBILE PROGRAM */}
             <button
               type="button"
+              aria-expanded={mobileProgramOpen}
+              aria-controls="pesys-mobile-program-submenu"
               onClick={() =>
                 setMobileProgramOpen(
                   (current) => !current
                 )
               }
-              className={`flex items-center justify-between rounded-xl px-4 py-3.5 text-sm font-bold transition ${
+              className={`pesys-mobile-link flex items-center justify-between rounded-xl px-4 py-3.5 text-sm font-bold ${
                 programIsActive ||
                 mobileProgramOpen
                   ? "bg-emerald-50 text-emerald-700"
@@ -401,13 +465,13 @@ export default function Navbar() {
               </span>
             </button>
             {mobileProgramOpen && (
-              <div className="ml-3 space-y-1 border-l-2 border-emerald-100 pl-3">
+              <div id="pesys-mobile-program-submenu" className="pesys-mobile-submenu ml-3 space-y-1 border-l-2 border-emerald-100 pl-3">
                 {programItems.map(([label, href]) => (
                   <Link
                     key={href}
                     href={href}
                     onClick={closeMobileMenu}
-                    className="block rounded-xl px-4 py-3 text-sm font-semibold text-slate-600 transition hover:bg-emerald-50 hover:text-emerald-700"
+                    className="pesys-mobile-subitem block rounded-xl px-4 py-3 text-sm font-semibold text-slate-600 hover:text-emerald-700"
                   >
                     {label}
                   </Link>
@@ -417,12 +481,14 @@ export default function Navbar() {
             {/* MOBILE ATTENDEE INFORMATION */}
             <button
               type="button"
+              aria-expanded={mobileAttendeeOpen}
+              aria-controls="pesys-mobile-attendee-submenu"
               onClick={() =>
                 setMobileAttendeeOpen(
                   (current) => !current
                 )
               }
-              className={`flex items-center justify-between rounded-xl px-4 py-3.5 text-sm font-bold transition ${
+              className={`pesys-mobile-link flex items-center justify-between rounded-xl px-4 py-3.5 text-sm font-bold ${
                 attendeeIsActive ||
                 mobileAttendeeOpen
                   ? "bg-emerald-50 text-emerald-700"
@@ -441,13 +507,13 @@ export default function Navbar() {
               </span>
             </button>
             {mobileAttendeeOpen && (
-              <div className="ml-3 space-y-1 border-l-2 border-emerald-100 pl-3">
+              <div id="pesys-mobile-attendee-submenu" className="pesys-mobile-submenu ml-3 space-y-1 border-l-2 border-emerald-100 pl-3">
                 {attendeeItems.map(([label, href]) => (
                   <Link
                     key={href}
                     href={href}
                     onClick={closeMobileMenu}
-                    className="block rounded-xl px-4 py-3 text-sm font-semibold text-slate-600 transition hover:bg-emerald-50 hover:text-emerald-700"
+                    className="pesys-mobile-subitem block rounded-xl px-4 py-3 text-sm font-semibold text-slate-600 hover:text-emerald-700"
                   >
                     {label}
                   </Link>
@@ -474,6 +540,123 @@ export default function Navbar() {
           </div>
         </div>
       </div>
+      {/* All animations live here: no additional CSS file needed. */}
+      <style jsx global>{`
+        .pesys-navbar-root {
+          background-image: radial-gradient(ellipse 46% 90% at 50% 23%, rgba(255,255,255,.96) 0%, transparent 85%), linear-gradient(180deg,#fbfcfb 0%,#f5f8f6 55%,#eef3f0 100%);
+        }
+        .pesys-nav-3d {
+          perspective: 1000px;
+          overflow: visible;
+        }
+        .pesys-nav-3d .pesys-3d-link {
+          position: relative;
+          isolation: isolate;
+          transform: translateZ(0);
+          transform-style: preserve-3d;
+          transition: transform 280ms cubic-bezier(.2,.75,.25,1),
+            box-shadow 280ms ease, background-color 280ms ease,
+            color 280ms ease;
+        }
+        .pesys-nav-3d .pesys-3d-link::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          z-index: -1;
+          border-radius: inherit;
+          background: linear-gradient(145deg, rgba(255,255,255,.7), rgba(16,185,129,.1));
+          opacity: 0;
+          pointer-events: none;
+          transition: opacity 280ms ease;
+        }
+        .pesys-nav-3d .pesys-3d-link:hover,
+        .pesys-nav-3d .pesys-3d-link:focus-visible {
+          transform: perspective(650px) translateY(-3px) rotateX(5deg) scale(1.018);
+          background-color: #ecfdf5;
+          color: #047857;
+          box-shadow: 0 5px 0 rgba(5,150,105,.11),
+            0 12px 20px rgba(6,78,59,.12);
+        }
+        .pesys-nav-3d .pesys-3d-link:hover::before,
+        .pesys-nav-3d .pesys-3d-link:focus-visible::before { opacity: 1; }
+        .pesys-nav-3d .pesys-3d-link:active {
+          transform: translateY(1px) scale(.98);
+          box-shadow: 0 1px 2px rgba(6,78,59,.1);
+        }
+        .pesys-nav-3d .pesys-active-link {
+          background: linear-gradient(145deg, #ecfdf5, #f0fdfa);
+          box-shadow: inset 0 0 0 1px rgba(16,185,129,.10);
+        }
+        .pesys-dropdown-anchor { perspective: 900px; }
+        .pesys-nav-3d .pesys-nav-dropdown {
+          background: linear-gradient(160deg, #fff 45%, #f0fdf4 100%);
+          box-shadow: 0 18px 45px rgba(15,23,42,.15),
+            0 5px 12px rgba(5,150,105,.07);
+          transform-origin: 50% 0;
+          animation: pesys-dropdown-in 300ms cubic-bezier(.16,1,.3,1) both;
+        }
+        .pesys-nav-3d .pesys-nav-subitem {
+          position: relative;
+          transition: transform 220ms cubic-bezier(.2,.75,.25,1),
+            background-color 220ms ease, box-shadow 220ms ease, color 220ms ease;
+        }
+        .pesys-nav-3d .pesys-nav-subitem:hover,
+        .pesys-nav-3d .pesys-nav-subitem:focus-visible {
+          transform: translate3d(5px,-2px,0) scale(1.01);
+          background: #ecfdf5;
+          box-shadow: 0 5px 12px rgba(6,78,59,.10);
+          color: #047857;
+        }
+        .pesys-nav-3d .pesys-nav-subitem:active {
+          transform: translateY(1px) scale(.99);
+          box-shadow: none;
+        }
+        @keyframes pesys-dropdown-in {
+          from { opacity: 0; transform: translate3d(-50%,12px,0) rotateX(-8deg) scale(.97); }
+          to { opacity: 1; transform: translate3d(-50%,0,0) rotateX(0) scale(1); }
+        }
+        .pesys-mobile-nav .pesys-mobile-link,
+        .pesys-mobile-nav .pesys-mobile-subitem,
+        .pesys-mobile-toggle {
+          transition: transform 240ms cubic-bezier(.2,.75,.25,1),
+            box-shadow 240ms ease, background-color 240ms ease, color 240ms ease;
+        }
+        .pesys-mobile-nav .pesys-mobile-link:hover,
+        .pesys-mobile-nav .pesys-mobile-link:focus-visible,
+        .pesys-mobile-nav .pesys-mobile-subitem:hover,
+        .pesys-mobile-nav .pesys-mobile-subitem:focus-visible,
+        .pesys-mobile-toggle:hover {
+          transform: translate3d(3px,-2px,0);
+          background: #ecfdf5;
+          box-shadow: 0 5px 12px rgba(6,78,59,.10);
+        }
+        .pesys-mobile-nav .pesys-mobile-link:active,
+        .pesys-mobile-nav .pesys-mobile-subitem:active,
+        .pesys-mobile-toggle:active { transform: translateY(1px) scale(.99); }
+        .pesys-mobile-nav .pesys-mobile-submenu {
+          transform-origin: top;
+          animation: pesys-submenu-in 240ms ease-out both;
+        }
+        @keyframes pesys-submenu-in {
+          from { opacity: 0; transform: translateY(-6px) scaleY(.97); }
+          to { opacity: 1; transform: translateY(0) scaleY(1); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .pesys-nav-3d .pesys-3d-link,
+          .pesys-nav-3d .pesys-3d-link::before,
+          .pesys-nav-3d .pesys-nav-subitem,
+          .pesys-nav-3d .pesys-nav-dropdown,
+          .pesys-mobile-nav .pesys-mobile-link,
+          .pesys-mobile-nav .pesys-mobile-subitem,
+          .pesys-mobile-nav .pesys-mobile-submenu,
+          .pesys-mobile-toggle {
+            animation: none !important;
+            transition: none !important;
+            transform: none !important;
+          }
+          .pesys-nav-3d .pesys-nav-dropdown { transform: translateX(-50%) !important; }
+        }
+      `}</style>
     </header>
   );
 }
