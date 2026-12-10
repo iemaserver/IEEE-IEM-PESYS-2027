@@ -100,6 +100,16 @@ const advisoryMembers = [
     affiliation: "Consultant, Integral SCADA Pty Ltd",
     country: "AUSTRALIA",
   },
+  {
+    name: "Vedran Perić",
+    affiliation: "University of Bayreuth",
+    country: "GERMANY",
+  },
+  {
+    name: "Morteza Nazari-Heris",
+    affiliation: "East Carolina University",
+    country: "UNITED STATES OF AMERICA",
+  },
   // Continue until all 17 members are entered.
 ];
 
