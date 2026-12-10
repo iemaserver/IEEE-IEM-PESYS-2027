@@ -215,6 +215,14 @@ export default function Hero() {
             <p className="text-xs font-bold uppercase tracking-[0.28em] text-emerald-200 sm:text-sm">
               Organized by
             </p>
+            <p className="text-xs font-bold uppercase tracking-[0.28em] text-emerald-400 sm:text-sm">
+              DEPARTMENT OF ELECTRICAL ENGINEERING, INSTITIUTE OF ENGINEERING & MANAGEMENT 
+              (UNIVERSITY OF ENGINEERING & MANAGEMENT), KOLKATA, INDIA 
+            </p>
+            
+            <p className="text-xs font-bold uppercase tracking-[0.28em] text-emerald-200 sm:text-sm">
+              IN ASSOCIATION WITH 
+            </p>
 
             <div className="mx-auto mt-7 grid max-w-6xl grid-cols-2 items-center justify-items-center gap-5 md:grid-cols-4 md:gap-7">
               {organizerLogos.map((logo) => (
