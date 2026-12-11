@@ -248,11 +248,11 @@ export default function SponsorshipPage() {
           </p>
 
           <h2 className="mt-4 text-4xl font-bold text-slate-900 sm:text-5xl">
-            Smart Society, USA
+            Smart Society
           </h2>
 
           <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-slate-600">
-            Financially supported by Smart Society, USA, contributing to the
+            Financially supported by Smart Society, contributing to the
             successful organization of the international conference.
           </p>
 

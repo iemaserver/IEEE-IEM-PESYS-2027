@@ -216,9 +216,13 @@ export default function Hero() {
               Organized by
             </p>
             <p className="text-xs font-bold uppercase tracking-[0.28em] text-emerald-400 sm:text-sm">
-              DEPARTMENT OF ELECTRICAL ENGINEERING, INSTITIUTE OF ENGINEERING & MANAGEMENT 
-              (UNIVERSITY OF ENGINEERING & MANAGEMENT), KOLKATA, INDIA 
+              Department of Electrical Engineering, Institute of Engineering &amp; Management
+              
             </p>
+             {/* University and Location */}
+  <p className="mt-2 text-xs font-semibold uppercase leading-relaxed tracking-[0.12em] text-white/90 sm:text-sm md:text-base">
+    (University of Engineering &amp; Management), Kolkata, India
+  </p>
             
             <p className="text-xs font-bold uppercase tracking-[0.28em] text-emerald-200 sm:text-sm">
               IN ASSOCIATION WITH 

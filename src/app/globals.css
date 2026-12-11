@@ -178,3 +178,26 @@ html.site-dark div {
 html.site-dark .logo-preserve-wrap {
   background-color: #ffffff !important;
 }
+
+/* ==========================================
+   IEEE IEM-PESYS 2027 - LIGHT THEME CONTROL
+   ========================================== */
+
+/* Keep the conference website in its official
+   light appearance, regardless of device theme. */
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  color-scheme: light;
+  background-color: #f8fafc;
+}
+
+body {
+  color-scheme: light;
+  background-color: #f8fafc;
+  color: #0f172a;
+  min-height: 100vh;
+}

@@ -44,7 +44,7 @@ export default function CommitteeSection() {
           <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600">
             The conference committee brings together academic, research and
             industry professionals responsible for the successful organization
-            of IEEE IEM-PESYS.
+            of IEM-PESYS.
           </p>
         </div>
 

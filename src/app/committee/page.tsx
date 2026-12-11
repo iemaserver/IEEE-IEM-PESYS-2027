@@ -80,9 +80,9 @@ const committeeSections: {
         photo: "/committee/Prof-Deepro-Sen.jpeg",
       },
       {
-        name: "Prof. Dr. Sayak Mondal",
+        name: "Prof. Dr. Sivaneasan Bala Krishnan",
         role: "TPC Chair",
-        photo: "/committee/sayak-mondal.jpg",
+        photo: "/committee/sivaneasan-bala-krishnan.jpg",
       },
     ],
   },
@@ -99,6 +99,11 @@ const committeeSections: {
         name: "Prof. Dr. Deepro Sen",
         role: "Finance Chair",
         photo: "/committee/Prof-Deepro-Sen.jpeg",
+      },
+      {
+        name: "Prof. Dr. unmesha Ray",
+        role: "Finance Chair",
+        photo: "/committee/unmesha-ray_chaudhury.jpeg",
       },
     ],
   },
