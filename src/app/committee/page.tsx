@@ -132,7 +132,7 @@ const committeeSections: {
       {
         name: "Prof. Dr. Sanjeevikumar Padmanaban",
         role: "Publicity Chair",
-        photo: "/committee/Sanjeevikumar-Padmanaban.jpg",
+        photo: "/committee/sanjeevikumar-Padmanaban.jpg",
       },
     ],
   },
