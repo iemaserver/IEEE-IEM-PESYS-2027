@@ -93,7 +93,7 @@ const committeeSections: {
       },
       
       {
-        name: "Prof. Dr. unmesha Ray",
+        name: "Prof. Dr. Unmesha Ray",
         role: "Finance Chair",
         photo: "/committee/unmesha-ray_chaudhury.jpeg",
       },
@@ -125,9 +125,14 @@ const committeeSections: {
         photo: "/committee/Dhivya-Sampath-Kumar.jpg",
       },
       {
-        name: "Prof. Dr. Sourav Das",
+        name: "Prof. Dr. Seyed Amir Hosseini",
         role: "Publicity Chair",
-        photo: "/committee/sourav-das.jpg",
+        photo: "/committee/Seyed-Amir-Hosseini.jpg",
+      },
+      {
+        name: "Prof. Dr. Sanjeevikumar Padmanaban",
+        role: "Publicity Chair",
+        photo: "/committee/Sanjeevikumar-Padmanaban.jpg",
       },
     ],
   },
@@ -149,7 +154,7 @@ const committeeSections: {
       {
         name: "Prof. Dr. Tridibesh Nag",
         role: "Publication Chair",
-        photo: "/Committee/tnag.jpeg",
+        photo: "/committee/tribidesh-nag.jpg",
       },
       {
         // Confirm the complete surname before final publication.
