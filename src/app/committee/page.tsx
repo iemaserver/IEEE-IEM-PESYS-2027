@@ -70,20 +70,16 @@ const committeeSections: {
         photo: "/committee/sourav-das.jpg",
       },
       {
-        name: "Prof. Dr. Unmesha Ray",
+        name: "Prof. Dr. Svetlana Beryozkina",
         role: "TPC Chair",
-        photo: "/committee/unmesha-ray_chaudhury.jpeg",
+        photo: "/committee/svetlana-beryozkina.jpeg",
       },
       {
         name: "Prof. Dr. Deepro Sen",
         role: "TPC Chair",
         photo: "/committee/Prof-Deepro-Sen.jpeg",
       },
-      {
-        name: "Prof. Dr. Sivaneasan Bala Krishnan",
-        role: "TPC Chair",
-        photo: "/committee/sivaneasan-bala-krishnan.jpg",
-      },
+     
     ],
   },
 
@@ -95,11 +91,7 @@ const committeeSections: {
         role: "Finance Chair",
         photo: "/committee/Prof-Somnath-Hazra.jpg",
       },
-      {
-        name: "Prof. Dr. Deepro Sen",
-        role: "Finance Chair",
-        photo: "/committee/Prof-Deepro-Sen.jpeg",
-      },
+      
       {
         name: "Prof. Dr. unmesha Ray",
         role: "Finance Chair",
@@ -155,9 +147,9 @@ const committeeSections: {
     title: "Publication Chair",
     members: [
       {
-        name: "Prof. Dr. Unmesha Ray",
+        name: "Prof. Dr. Tridibesh Nag",
         role: "Publication Chair",
-        photo: "/committee/unmesha-ray_chaudhury.jpeg",
+        photo: "/Committee/tnag.jpeg",
       },
       {
         // Confirm the complete surname before final publication.
@@ -197,11 +189,7 @@ const committeeSections: {
         role: "Web Chair",
         photo: "/committee/abhik-biswas.jpg",
       },
-      {
-        name: "Prof. Dr. Deepro Sen",
-        role: "Web Committee",
-        photo: "/committee/Prof-Deepro-Sen.jpeg",
-      },
+      
     ],
   },
 ];
